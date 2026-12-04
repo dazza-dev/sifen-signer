@@ -187,4 +187,24 @@ class SignerTest extends TestCase
         $this->assertSame('80069563', Certificate::fromPkcs12($this->pkcs12(), self::PASSWORD)->getRuc());
         $this->assertNull(Certificate::fromPkcs12($this->pkcs12('CI1234567'), self::PASSWORD)->getRuc());
     }
+
+    public function test_natural_person_certificate_ruc_is_read_from_the_alternative_name(): void
+    {
+        $config = $this->tempFile('.cnf');
+        file_put_contents($config, implode("\n", [
+            '[req]', 'distinguished_name = dn', '[dn]',
+            '[natural_person]', 'subjectAltName = dirName:representative',
+            '[representative]', 'title = REPRESENTANTE LEGAL', 'serialNumber = RUC80069563-1', 'O = EMPRESA DE PRUEBA S.A.',
+        ]));
+        $options = ['digest_alg' => 'sha256', 'config' => $config, 'x509_extensions' => 'natural_person'];
+
+        $key = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
+        $csr = openssl_csr_new(['commonName' => 'JUAN PEREZ', 'serialNumber' => 'CI1234567', 'countryName' => 'PY'], $key, $options);
+        openssl_pkcs12_export(openssl_csr_sign($csr, null, $key, 365, $options), $content, $key, self::PASSWORD);
+
+        $path = $this->tempFile('.p12');
+        file_put_contents($path, $content);
+
+        $this->assertSame('80069563', Certificate::fromPkcs12($path, self::PASSWORD)->getRuc());
+    }
 }

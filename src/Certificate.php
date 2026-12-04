@@ -109,13 +109,20 @@ class Certificate
     }
 
     /**
-     * Get the RUC of the subject (serialNumber "RUC80069563-1"), without check digit
+     * Get the RUC without check digit from the subject serialNumber (legal entity) or the
+     * subjectAltName serialNumber (natural person), e.g. "RUC80069563-1"
      */
     public function getRuc(): ?string
     {
         $serialNumber = (string) ($this->info['subject']['serialNumber'] ?? '');
+        $alternativeName = (string) ($this->info['extensions']['subjectAltName'] ?? '');
 
-        return preg_match('/RUC\s*([0-9]+)/i', $serialNumber, $matches) ? $matches[1] : null;
+        if (preg_match('/RUC\s*([0-9]+)/i', $serialNumber, $matches)
+            || preg_match('/serialNumber\s*=\s*RUC\s*([0-9]+)/i', $alternativeName, $matches)) {
+            return $matches[1];
+        }
+
+        return null;
     }
 
     /**
