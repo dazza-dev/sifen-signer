@@ -1,0 +1,50 @@
+{
+  "name": "dazza-dev/sifen-signer",
+  "description": "Paquete para firmar documentos electrónicos y eventos del SIFEN (Paraguay) con XML Digital Signature.",
+  "keywords": [
+    "sifen",
+    "dnit",
+    "signer",
+    "firma",
+    "xmldsig",
+    "factura electrónica",
+    "paraguay"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-dom": "*",
+    "ext-openssl": "*"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^10.5 || ^11.0"
+  },
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse --no-progress"
+  },
+  "config": {
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "optimize-autoloader": true
+  },
+  "minimum-stability": "stable",
+  "authors": [
+    {
+      "name": "Andres Daza",
+      "email": "adaza90@outlook.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "DazzaDev\\SifenSigner\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "DazzaDev\\SifenSigner\\Tests\\": "tests/"
+    }
+  }
+}

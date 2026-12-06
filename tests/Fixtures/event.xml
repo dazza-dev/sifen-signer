@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gGroupGesEve xmlns="http://ekuatia.set.gov.py/sifen/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ekuatia.set.gov.py/sifen/xsd siRecepEvento_v150.xsd"><rGesEve><rEve Id="15"><dFecFirma>2026-12-02T11:00:00</dFecFirma><dVerFor>150</dVerFor><gGroupTiEvt><rGeVeCan><Id>01800695631001001000000122026120211234567893</Id><mOtEve>Error en el precio</mOtEve></rGeVeCan></gGroupTiEvt></rEve></rGesEve></gGroupGesEve>
